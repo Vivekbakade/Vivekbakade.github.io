@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Bakade — AI Product Manager | Old Soul Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --bg2: #EBE7DE;
+  --bg3: #E0DCD2;
+  --card-bg: #FFFFFF;
+  --border: #D6D2C8;
+  --border-light: #E5E1D8;
+  --text: #2C2C2C;
+  --text-soft: #4A4A4A;
+  --text-muted: #7A7A6E;
+  --sage: #6B705C;
+  --sage-light: #8B9078;
+  --khaki: #A5A58D;
+  --khaki-light: #C2C2AE;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  cursor: auto;
+}
+
+h1, h2, h3, .serif { font-family: 'Source Serif 4', serif; }
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(244,241,234,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+.nav-logo {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.nav-logo span { color: var(--sage); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sage); }
+.nav-cta {
+  background: var(--sage);
+  color: white;
+  padding: 8px 22px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--sage-light); }
+
+/* Hero */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0 60px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--khaki-light);
+  color: var(--text);
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-title {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero-title .accent { color: var(--sage); font-style: italic; }
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.btn-primary {
+  background: var(--sage);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--sage-light); }
+.btn-ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+
+.hero-stats { display: flex; gap: 48px; }
+.stat-number { font-size: 2rem; font-weight: 600; font-family: 'Source Serif 4', serif; color: var(--text); }
+.stat-number span { color: var(--sage); }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+.hero-visual {
+  background: var(--bg3);
+  padding: 40px;
+  border-radius: 24px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+}
+.hero-quote {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.hero-quote-author {
+  font-size: 0.75rem;
+  color: var(--khaki);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+section { padding: 80px 0; }
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--khaki);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--khaki);
+}
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.section-sub {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* Skills — FIX: no opacity animation, always visible */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.skill-card {
+  background: var(--card-bg);
+  padding: 28px;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  transition: border-color 0.2s, transform 0.2s;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.skill-card:hover { border-color: var(--khaki); transform: translateY(-2px) !important; }
+.skill-icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+.skill-name { font-family: 'Source Serif 4', serif; font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.skill-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+.skill-tag {
+  display: inline-block;
+  background: var(--bg2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  color: var(--sage);
+  margin-top: 12px;
+}
+
+/* Projects */
+#projects { background: var(--bg2); }
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px;
+  transition: border-color 0.25s, transform 0.25s;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.project-card:hover { border-color: var(--khaki); transform: translateY(-3px) !important; }
+.project-num { font-size: 0.7rem; color: var(--khaki); letter-spacing: 0.1em; margin-bottom: 16px; font-weight: 500; }
+.project-emoji { font-size: 2rem; margin-bottom: 16px; }
+.project-title { font-family: 'Source Serif 4', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+.project-desc { font-size: 0.85rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 20px; }
+.project-metric {
+  background: var(--bg2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--sage);
+  margin-bottom: 20px;
+}
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: all 0.2s;
+}
+.link-btn:hover { border-color: var(--sage); color: var(--sage); }
+.link-btn.primary { background: var(--sage); color: white; border-color: var(--sage); }
+.link-btn.primary:hover { background: var(--sage-light); }
+.project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+/* PRD Grid */
+.prd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.prd-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 28px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.prd-card:hover { border-color: var(--khaki); transform: translateY(-2px) !important; }
+.prd-card .icon { font-size: 1.8rem; margin-bottom: 16px; display: block; }
+.prd-card h3 { font-family: 'Source Serif 4', serif; font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.prd-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.prd-card .arrow { position: absolute; bottom: 20px; right: 20px; color: var(--khaki); font-size: 1rem; }
+
+/* About */
+#about { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 32px;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.info-card h3 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--khaki); margin-bottom: 24px; }
+.cert-item, .edu-item { display: flex; gap: 14px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-light); }
+.cert-item:last-child, .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.cert-icon { width: 36px; height: 36px; background: var(--bg2); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cert-name { font-size: 0.85rem; font-weight: 600; }
+.cert-by { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Contact */
+#contact { text-align: center; }
+.contact-inner { max-width: 600px; margin: 0 auto; }
+.contact-big { font-family: 'Source Serif 4', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 20px; }
+.contact-big .italic { font-style: italic; color: var(--sage); }
+.contact-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+.contact-link { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); padding: 12px 24px; border-radius: 40px; text-decoration: none; color: var(--text-soft); font-size: 0.8rem; transition: all 0.2s; }
+.contact-link:hover { border-color: var(--sage); color: var(--sage); }
+
+footer { border-top: 1px solid var(--border-light); padding: 32px 48px; display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(244,241,234,0.96);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid var(--border-light);
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h2 { font-family: 'Source Serif 4', serif; font-size: 1.1rem; font-weight: 600; }
+.modal-close { width: 32px; height: 32px; background: var(--bg2); border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.2rem; }
+.modal-body { padding: 32px 40px; }
+.modal-body h2 { font-size: 1.6rem; margin-bottom: 8px; font-family: 'Source Serif 4', serif; }
+.modal-body h3 { font-family: 'Source Serif 4', serif; font-size: 1rem; font-weight: 600; color: var(--sage); margin: 24px 0 12px; }
+.modal-body p, .modal-body li { font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; }
+.prd-meta-badge { background: var(--bg2); padding: 12px 16px; border-radius: 12px; font-size: 0.75rem; margin-bottom: 20px; color: var(--sage); font-family: 'JetBrains Mono', monospace; display: block; }
+.modal-body table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.8rem; }
+.modal-body th, .modal-body td { border: 1px solid var(--border-light); padding: 10px 14px; text-align: left; vertical-align: top; }
+.modal-body th { background: var(--bg2); font-weight: 600; }
+.modal-body ul { padding-left: 20px; }
+
+/* Chat Widget */
+.chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 200; }
+.chat-bubble {
+  width: 52px; height: 52px;
+  background: var(--sage);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.chat-bubble:hover { transform: scale(1.05); background: var(--sage-light); }
+.chat-bubble svg { width: 24px; height: 24px; fill: white; }
+.chat-window {
+  position: absolute;
+  bottom: 68px; right: 0;
+  width: 320px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+.chat-head {
+  background: var(--bg2);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+.chat-head-dot { width: 8px; height: 8px; background: #6ab04c; border-radius: 50%; }
+.chat-head-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.chat-head-sub { font-size: 0.65rem; color: var(--text-muted); margin-left: 2px; }
+.chat-close { margin-left: auto; cursor: pointer; color: var(--text-muted); font-size: 1rem; }
+.chat-msgs {
+  padding: 14px;
+  min-height: 130px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.msg-bot, .msg-user {
+  max-width: 90%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+.msg-bot { background: var(--bg2); color: var(--text-soft); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg-user { background: var(--sage); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+.chat-inp-row { display: flex; border-top: 1px solid var(--border-light); }
+.chat-inp { flex: 1; border: none; padding: 12px 14px; font-size: 0.76rem; outline: none; font-family: 'Inter', sans-serif; background: white; color: var(--text); }
+.chat-send { background: var(--sage); border: none; padding: 0 18px; color: white; cursor: pointer; font-weight: 700; font-size: 1rem; transition: background 0.2s; }
+.chat-send:hover { background: var(--sage-light); }
+.quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px; }
+.quick-reply-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  color: var(--text-soft);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s;
+}
+.quick-reply-btn:hover { background: var(--sage); color: white; border-color: var(--sage); }
+
+@media(max-width: 900px) {
+  .container { padding: 0 24px; }
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .prd-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+}
+@media(max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } .prd-grid { grid-template-columns: 1fr; } }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--khaki); border-radius: 2px; }
+::selection { background: var(--khaki-light); color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>✦</span> VIVEK BAKADE</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#prd">Case Studies</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="mailto:vivekbakade14@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">Open for Internships — AI PM & Data Analytics</div>
+        <h1 class="hero-title">Vivek<br>Bakade<span class="accent">.</span></h1>
+        <p class="hero-subtitle">AI Product Manager building <em>production-grade AI systems</em> — RAG pipelines, agentic automation & data-driven product strategy. Skilled in PRDs, roadmaps, GTM, user research & A/B testing.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View My Work →</a>
+          <a href="https://www.linkedin.com/in/vivek-bakade-a2726224b" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+          <a href="https://github.com/Vivekbakade" target="_blank" class="btn-ghost">GitHub ↗</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-number"><span>4</span></div><div class="stat-label">AI Systems</div></div>
+          <div><div class="stat-number"><span>119K</span>+</div><div class="stat-label">Records</div></div>
+          <div><div class="stat-number"><span>5</span></div><div class="stat-label">Full PRDs</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-quote">"The real problem wasn't 'bad recommendations' — it was the wrong signals in the model."</div>
+        <div class="hero-quote-author">— ContextRec Case Study</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Core Competencies</div>
+    <h2 class="section-title">Built to build<br>with <span style="color:var(--sage)">AI.</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">📋</span><div class="skill-name">PRDs & Roadmaps</div><div class="skill-desc">End-to-end product documents: problem framing, user stories, success metrics, and phased roadmaps.</div><div class="skill-tag">Product Strategy</div></div>
+      <div class="skill-card"><span class="skill-icon">🧪</span><div class="skill-name">OKRs / A/B Testing</div><div class="skill-desc">Defining measurable outcomes and designing rigorous experiments for data-driven decisions.</div><div class="skill-tag">Growth Analytics</div></div>
+      <div class="skill-card"><span class="skill-icon">🤖</span><div class="skill-name">Agentic AI Systems</div><div class="skill-desc">Building multi-step autonomous agents using Gemini 2.0 with tool use and intelligent escalation.</div><div class="skill-tag">LLM Engineering</div></div>
+      <div class="skill-card"><span class="skill-icon">🔗</span><div class="skill-name">RAG & LangChain</div><div class="skill-desc">Retrieval-Augmented Generation pipelines with FAISS vector stores and citation-accurate outputs.</div><div class="skill-tag">AI Architecture</div></div>
+      <div class="skill-card"><span class="skill-icon">🗄️</span><div class="skill-name">SQL & Python</div><div class="skill-desc">Window functions, RFM cohorts, Pandas EDA across 100K+ row datasets for actionable insights.</div><div class="skill-tag">Data Analytics</div></div>
+      <div class="skill-card"><span class="skill-icon">🎯</span><div class="skill-name">Prompt Engineering</div><div class="skill-desc">Crafting structured LLM prompts for multi-lingual, context-aware, enterprise-grade AI responses.</div><div class="skill-tag">LLM Ops</div></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Flagship Projects</div>
+    <h2 class="section-title">Things I've<br>actually <span style="color:var(--sage)">shipped.</span></h2>
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div>
+          <div class="project-num">01 — Agentic AI</div>
+          <span class="project-emoji">🎧</span>
+          <h3 class="project-title">AuraDesk</h3>
+          <p class="project-desc">Gemini 2.0 powered agentic customer support platform for Indian SMEs. Multi-business mode (E-Comm, Food, EdTech, FinTech), Hinglish (Hindi+English) code-switching, conversation memory, and intelligent escalation to human agents — built for 63M+ MSMEs. Projected 60% ticket deflection, 90% cost reduction.</p>
+        </div>
+        <div>
+          <div class="project-metric">↓ 90% support cost reduction<br>→ 60% ticket deflection rate<br>↑ &lt;2 sec first response time<br>✓ 4 specialized business modes</div>
+          <div class="project-links">
+            <button class="link-btn primary" onclick="openPRD('auraDeskPRD')">📄 Full PRD</button>
+            <a href="https://github.com/Vivekbakade/AuraDesk" target="_blank" class="link-btn">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02 — RAG Pipeline</div>
+        <span class="project-emoji">📄</span>
+        <h3 class="project-title">DocChat AI</h3>
+        <p class="project-desc">Enterprise RAG system converting static PDFs, DOCX, and TXT into interactive knowledge bases. Built on LangChain + FAISS + OpenAI with 100% citation accuracy and page-level source grounding.</p>
+        <div class="project-metric">→ 70% faster doc retrieval<br>✓ 100% citation accuracy<br>⚡ &lt;5 sec response time</div>
+        <div class="project-links">
+          <button class="link-btn primary" onclick="openPRD('docChatPRD')">📄 Full PRD</button>
+          <a href="https://github.com/Vivekbakade/Doc-Chat-Ai-chatbot" target="_blank" class="link-btn">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03 — Data Analytics</div>
+        <span class="project-emoji">🏨</span>
+        <h3 class="project-title">Hotel Booking EDA</h3>
+        <p class="project-desc">Comprehensive exploratory data analysis across 119,000+ hotel booking records. Identified OTAs as source of 70% cancellations, August as peak churn window. Delivered dynamic pricing and channel-mix recommendations.</p>
+        <div class="project-metric">📊 119,000+ records analyzed<br>🔍 OTA cancellation patterns<br>📈 Dynamic pricing insights</div>
+        <div class="project-links">
+          <a href="https://github.com/Vivekbakade/eda-hotel-cancel-trends-analysis-python" target="_blank" class="link-btn primary">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04 — SQL Analytics</div>
+        <span class="project-emoji">📈</span>
+        <h3 class="project-title">SQL Retail & RFM</h3>
+        <p class="project-desc">Advanced SQL analysis with window functions, RFM cohort segmentation, and revenue decline deep-dive. Analyzed 2,000+ retail transactions to uncover 30% YoY revenue decline root cause and identify December as peak sales month.</p>
+        <div class="project-metric">↓ 30% revenue decline identified<br>📊 RFM cohort segmentation<br>🎯 Targeted retention strategy</div>
+        <div class="project-links">
+          <a href="https://github.com/Vivekbakade/SQL-Retail-Sales-Analysis" target="_blank" class="link-btn primary">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="prd">
+  <div class="container">
+    <div class="section-label">Product Case Studies</div>
+    <h2 class="section-title">Full PRDs —<br>verbatim <span style="color:var(--sage)">originals.</span></h2>
+    <p class="section-sub">Click any card to read the complete, unedited PRD document — including personas, KPIs, roadmaps, A/B tests, and risk matrices — exactly as written in the original PDFs.</p>
+    <div class="prd-grid">
+      <div class="prd-card" onclick="openPRD('zomatoPRD')"><span class="icon">🍕</span><h3>Zomato ContextRec</h3><p>Full product teardown + PRD: 5 context signals (time, weather, occasion, history, intent). Projected CTR +22%, time-to-order -35%.</p><span class="arrow">↗</span></div>
+      <div class="prd-card" onclick="openPRD('nivaaranPRD')"><span class="icon">🏥</span><h3>NivaaranAI (HealthTech)</h3><p>Offline-first diagnostic co-pilot for rural India. ₹12,000 Cr TAM, B2G strategy via NHM, ASHA worker-centric design.</p><span class="arrow">↗</span></div>
+      <div class="prd-card" onclick="openPRD('linkedinPRD')"><span class="icon">💼</span><h3>LinkedIn AI Job Match</h3><p>Skills-first engine for Indian freshers. 5% → 18% callback rate. Fresher Context Engine, Gap Nudge, skills-first matching.</p><span class="arrow">↗</span></div>
+      <div class="prd-card" onclick="openPRD('auraDeskPRD')"><span class="icon">🤖</span><h3>AuraDesk Full PRD</h3><p>Gemini-powered Hinglish support, 4 business modes, pricing model (Free/Startup/Enterprise), 3-phase GTM roadmap.</p><span class="arrow">↗</span></div>
+      <div class="prd-card" onclick="openPRD('docChatPRD')"><span class="icon">📝</span><h3>DocChat AI Full PRD</h3><p>Enterprise RAG tech stack (LangChain + FAISS + OpenAI), success metrics, risk mitigation, and 4-phase roadmap.</p><span class="arrow">↗</span></div>
+      <div class="prd-card" style="cursor:pointer;" onclick="window.open('https://github.com/Vivekbakade/Case-study-AND-PRD','_blank')"><span class="icon" style="font-size:2rem;">📁</span><h3>All PDF Originals</h3><p>Complete case studies and PRD documents on GitHub →</p><span class="arrow">↗</span></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">Education &<br><span style="color:var(--sage)">Credentials.</span></h2>
+    <div class="about-grid">
+      <div class="info-card"><h3>🎓 Education</h3>
+        <div class="edu-item"><div class="cert-icon">🎓</div><div><div class="cert-name">B.Tech — Electronics & Communication</div><div class="cert-by">NIELIT Chhatrapati Sambhajinagar</div></div></div>
+        <div class="edu-item"><div class="cert-icon">📘</div><div><div class="cert-name">Polytechnic Diploma — EPM</div><div class="cert-by">NIELIT Chhatrapati Sambhajinagar</div></div></div>
+      </div>
+      <div class="info-card"><h3>📜 Certifications</h3>
+        <div class="cert-item"><div class="cert-icon">🔵</div><div><div class="cert-name">Introduction to Data Science</div><div class="cert-by">Cisco Networking Academy</div></div></div>
+        <div class="cert-item"><div class="cert-icon">🟠</div><div><div class="cert-name">Agile Project Management</div><div class="cert-by">HP LIFE</div></div></div>
+        <div class="cert-item"><div class="cert-icon">🌍</div><div><div class="cert-name">UN SDG Data & Statistics</div><div class="cert-by">UNITAR</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center">Let's Connect</div>
+      <h2 class="contact-big">Let's build<br>something <span class="italic">great.</span></h2>
+      <p class="section-sub" style="margin:0 auto; text-align:center;">Open for AI PM and Data Analytics internship roles (6-month or 1-year). Let's talk.</p>
+      <div class="contact-links">
+        <a href="mailto:vivekbakade14@gmail.com" class="contact-link">✉️ vivekbakade14@gmail.com</a>
+        <a href="https://www.linkedin.com/in/vivek-bakade-a2726224b" target="_blank" class="contact-link">in LinkedIn</a>
+        <a href="https://github.com/Vivekbakade" target="_blank" class="contact-link">⌥ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Vivek Bakade — AI Product Manager</span>
+  <span>Old Soul Edition ✦</span>
+</footer>
+
+<!-- Modal -->
+<div id="prdModal" class="modal-overlay" onclick="if(event.target===this)closePRD()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modalTitle">PRD Document</h2>
+      <div class="modal-close" onclick="closePRD()">✕</div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Chat Widget -->
+<div class="chat-widget">
+  <div class="chat-bubble" id="chatToggle">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+  </div>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-head">
+      <div class="chat-head-dot"></div>
+      <div>
+        <div class="chat-head-name">Vivek's Assistant</div>
+        <div class="chat-head-sub">Usually replies instantly</div>
+      </div>
+      <span class="chat-close" id="chatClose">✕</span>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" onclick="sendQuick('Hi there!')">👋 Say Hi</button>
+      <button class="quick-reply-btn" onclick="sendQuick('I want to hire Vivek')">💼 Hire Vivek</button>
+      <button class="quick-reply-btn" onclick="sendQuick('How can you help me?')">🤔 How can you help?</button>
+      <button class="quick-reply-btn" onclick="sendQuick('Contact info')">📬 Contact Info</button>
+    </div>
+    <div class="chat-inp-row">
+      <input id="chatInp" class="chat-inp" placeholder="Type a message...">
+      <button class="chat-send" id="chatSend">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// PRD Data
+const prds = {
+  auraDeskPRD: { title: '🤖 AuraDesk — Complete PRD', html: `<h2>AuraDesk — AI-Powered Customer Support for Indian SMEs</h2><span class="prd-meta-badge">Google Gemini 2.0 · LangChain · Hinglish · 4 Business Modes · Agentic AI</span>
+<h3>Executive Summary</h3><p>AuraDesk is an AI-powered customer support chatbot designed specifically for Indian small and medium enterprises (SMEs). By leveraging Google Gemini's capabilities, AuraDesk addresses the critical pain point of repetitive customer support queries that cost Indian businesses ₹15,000-50,000 monthly.</p>
+<h3>Market Opportunity & Problem</h3><p><strong>Cost Burden:</strong> Indian SMEs spend ₹15,000-50,000/month on human agents.<br><strong>Repetitive Queries:</strong> 60% of tickets consist of the same 10 FAQs.<br><strong>Language Barriers:</strong> Existing solutions lack proper Hindi + English (Hinglish) support.<br><strong>Market Size:</strong> 63+ million MSMEs in India, ₹2,000+ crore annual market potential.</p>
+<h3>Target Verticals</h3><table><tr><th>Vertical</th><th>Pain Points</th><th>Avg Spend</th></tr><tr><td>E-commerce</td><td>Order tracking, returns, product FAQs</td><td>₹25k-40k</td></tr>
+<tr><td>Food Delivery</td><td>Order status, delivery issues, menu info</td><td>₹30k-50k</td></tr>
+<tr><td>EdTech</td><td>Course info, technical support, enrollment</td><td>₹20k-35k</td></tr>
+<tr><td>FinTech</td><td>Account queries, KYC, transaction issues</td><td>₹35k-50k</td></tr></table>
+<h3>Core Features (V1)</h3><ul><li><strong>Multi-Business Mode:</strong> 4 specialized modes with unique personalities</li><li><strong>Conversation Memory:</strong> 6-message context window and intent tracking</li><li><strong>Bilingual Communication:</strong> Native Hindi + English support with natural Hinglish code-switching</li><li><strong>Intelligent Escalation:</strong> Smart routing to human agents for complex queries</li></ul>
+<h3>Success Metrics & KPIs</h3><table><tr><th>Metric</th><th>Target</th><th>Stretch</th></tr><tr><td>Ticket Deflection Rate</td><td>>60%</td><td>>75%</td></tr>
+<tr><td>First Response Time</td><td>&lt;2 sec</td><td>&lt;1 sec</td></tr>
+<tr><td>Resolution Rate</td><td>>75%</td><td>>85%</td></tr>
+<tr><td>CSAT Score</td><td>>4.2/5</td><td>>4.5/5</td></tr></table>
+<h3>Pricing Model</h3><p><strong>Free (₹0):</strong> 100 convos/month — For Startups testing<br><strong>Startup (₹2,999/mo):</strong> Unlimited convos, FAQ training — For growing SMEs<br><strong>Enterprise (₹9,999/mo):</strong> Multi-agent, WhatsApp, Analytics — For scale</p>
+<h3>Implementation Roadmap</h3><p><strong>Phase 1 (M1-3):</strong> V1 Launch & Beta — 10 pilot customers<br><strong>Phase 2 (M4-6):</strong> RAG & Channels — WhatsApp & Document processing<br><strong>Phase 3 (M7-12):</strong> Enterprise — Multi-agent and Voice support scaling</p>` },
+  docChatPRD: { title: '📄 DocChat AI — Complete PRD', html: `<h2>DocChat AI — Enterprise Document Intelligence Platform</h2><span class="prd-meta-badge">RAG · LangChain · FAISS · OpenAI · 100% Citation Accuracy</span>
+<h3>Executive Summary</h3><p>DocChat AI is an enterprise-grade document intelligence platform that leverages Retrieval-Augmented Generation (RAG) technology to transform static documents into interactive knowledge sources. By enabling natural language queries with precise source citations, the platform solves the information retrieval bottleneck faced by knowledge workers.</p>
+<h3>Problem Statement</h3><p>Knowledge workers across industries lose an average of 2+ hours daily searching through documents, PDFs, reports, and manuals for specific information.</p>
+<h3>Target Users</h3><table><tr><th>User Segment</th><th>Use Case</th></tr><tr><td>Legal Professionals</td><td>Contract analysis & case research</td></tr>
+<tr><td>HR Teams</td><td>Policy queries & handbook navigation</td></tr>
+<tr><td>Research Analysts</td><td>Data extraction from deep reports</td></tr>
+<tr><td>SME Support</td><td>Knowledge base automation</td></tr></table>
+<h3>Success Metrics & KPIs</h3><ul><li>Query Response Time: &lt;5 seconds</li><li>Answer Relevance: >80% CSAT rating</li><li>Citation Accuracy: 100% precision</li><li>Processing Speed: &lt;30s per 10MB</li></ul>
+<h3>Technical Specifications</h3><p><strong>Architecture:</strong> Modular RAG pipeline: Streamlit → LangChain → OpenAI GPT Models → FAISS Vector Store.<br><strong>LLM:</strong> OpenAI GPT-3.5-turbo & text-embedding-ada-002<br><strong>Vector DB:</strong> FAISS (Facebook AI Similarity Search)<br><strong>RAG Framework:</strong> LangChain with PyPDF2, python-docx</p>
+<h3>Implementation Roadmap</h3><p><strong>Phase 1 (Weeks 1-4):</strong> Single PDF RAG, OpenAI integration, basic citations.<br><strong>Phase 2 (Weeks 5-8):</strong> Multi-format support, summarization, conversation memory.<br><strong>Phase 3 (Weeks 9-12):</strong> Multi-doc processing, export tools, security hardening.<br><strong>Phase 4 (Weeks 13-16):</strong> Local LLM support (Ollama), multi-language, analytics.</p>` },
+  zomatoPRD: { title: '🍕 Zomato ContextRec — Complete PRD', html: `<h2>ContextRec — Redesigning Zomato's AI Recommendation Engine</h2><span class="prd-meta-badge">STAR Summary · Product Teardown · 5 Context Signals · A/B Test Plan</span>
+<h3>STAR Summary</h3><table><tr><th>Frame</th><th>Detail</th></tr>
+<tr><td>S — Situation</td><td>Zomato's recommendation feed shows generic "popular near you" results — ignoring time, weather, past habits, and occasion. Users take 4+ minutes to decide, increasing drop-off.</td></tr>
+<tr><td>T — Task</td><td>Identify root cause and design "ContextRec" — an AI context-aware personalization layer.</td></tr>
+<tr><td>A — Action</td><td>Product teardown, competitive analysis (Swiggy, Uber Eats), 4 user personas, PRD with user stories, A/B test plan, 3-phase roadmap.</td></tr>
+<tr><td>R — Result</td><td>Projected CTR +22%, time-to-order -35%, revenue per session from ₹185 to ₹210+.</td></tr></table>
+<h3>The 5 Context Signals</h3><ol><li><strong>Time of Day:</strong> 8am → breakfast; 2pm → lunch; 11pm → late-night snacks</li><li><strong>Day of Week:</strong> Monday → quick meals; Saturday → explore new cuisine</li><li><strong>Weather:</strong> Rainy → soup/comfort food; Hot → cold drinks, ice cream</li><li><strong>User History:</strong> Learns price range, cuisine preference, dietary needs</li><li><strong>Session Search:</strong> "birthday" → occasion mode; "healthy" → diet intent mode</li></ol>
+<h3>Success Metrics</h3><table><tr><th>Metric</th><th>Baseline</th><th>Target</th></tr>
+<tr><td>Recommendation CTR</td><td>~14%</td><td>17%+</td></tr>
+<tr><td>Time-to-First-Order-Click</td><td>4.2 min</td><td>&lt;2.8 min</td></tr>
+<tr><td>Revenue per Session</td><td>₹185 avg</td><td>₹210+</td></tr>
+<tr><td>NPS</td><td>42</td><td>50+</td></tr></table>
+<h3>A/B Test Design</h3><p><strong>Control (50%):</strong> Current recommendation feed<br><strong>Test (50%):</strong> ContextRec-powered feed<br><strong>Duration:</strong> 4 weeks · <strong>Sample:</strong> 2M users (randomized, stratified by city tier)<br><strong>Success Threshold:</strong> CTR uplift >15%, p-value &lt;0.05</p>` },
+  nivaaranPRD: { title: '🏥 NivaaranAI — Complete PRD', html: `<h2>NivaaranAI — AI Diagnostic Co-Pilot for Rural India</h2><span class="prd-meta-badge">HealthTech · Bharat Tier-2/3 · Offline-First · B2G · ASHA Workers</span>
+<h3>STAR Summary</h3><table><tr><th>Frame</th><th>Detail</th></tr>
+<tr><td>Situation</td><td>600M+ Indians in Tier-2/3 cities have &lt;1 specialist per 10,000 people. 70% of diseases detected late due to access barriers.</td></tr>
+<tr><td>Task</td><td>Design an AI diagnostic assistant enabling community health workers (ASHAs) to conduct preliminary screenings without specialists.</td></tr>
+<tr><td>Action</td><td>User research across 3 personas, full PRD, AI model requirements, offline-first architecture, GTM via NHM.</td></tr>
+<tr><td>Result</td><td>Diagnostic wait time from 6 hours to 20 minutes. TAM: ₹12,000 Cr rural health diagnostics market.</td></tr></table>
+<h3>Core Features (V1)</h3><table><tr><th>Feature</th><th>Description</th><th>AI Component</th></tr>
+<tr><td>Symptom Checker</td><td>Voice-input in Hindi/Marathi/Telugu</td><td>NLP + local language model</td></tr>
+<tr><td>Risk Scorer</td><td>Flags high-risk patients for referral</td><td>Trained classification model</td></tr>
+<tr><td>Photo Diagnostics</td><td>AI reads anaemia, jaundice signs from photos</td><td>Computer Vision (MobileNet-based)</td></tr>
+<tr><td>Offline Mode</td><td>Full functionality without internet</td><td>On-device inference (TFLite)</td></tr></table>
+<h3>Success Metrics</h3><table><tr><th>Metric</th><th>Baseline</th><th>Target</th></tr>
+<tr><td>Screening Accuracy</td><td>~60% (manual)</td><td>>85%</td></tr>
+<tr><td>Time-to-Referral</td><td>6 hours avg</td><td>&lt;30 minutes</td></tr>
+<tr><td>Cost per Screening</td><td>₹800</td><td>&lt;₹50</td></tr></table>
+<h3>Business Model</h3><p><strong>GTM:</strong> B2G — Pilot via NHM → State Government Contract (₹5L/district/year × 700 districts = ₹350 Cr potential) → Ayushman Bharat Integration.</p>` },
+  linkedinPRD: { title: '💼 LinkedIn AI Job Match — Complete PRD', html: `<h2>LinkedIn AI Job Match — Redesigning Job Recommendations for Indian Freshers</h2><span class="prd-meta-badge">Skills-First · Fresher Context Engine · Gap Nudge · Indian Market</span>
+<h3>STAR Summary</h3><table><tr><th>Frame</th><th>Detail</th></tr>
+<tr><td>Situation</td><td>8M+ Indian freshers face irrelevant recommendations on LinkedIn. 72% report &lt;5% callback rate.</td></tr>
+<tr><td>Task</td><td>Redesign the recommendation engine to be skills-first and actionable for users with 0 experience.</td></tr>
+<tr><td>Action</td><td>Pain point analysis + PRD for a dedicated AI layer targeting Indian hiring patterns.</td></tr>
+<tr><td>Result</td><td>Projected callback rate 5% → 18%, Student DAU +35%.</td></tr></table>
+<h3>Core Features</h3><ul><li><strong>Fresher Context Engine:</strong> Auto-detects student status and switches recommendation mode</li><li><strong>Skills-First Matching:</strong> Matches GitHub repos, Coursera/Google certs, and projects to JDs</li><li><strong>Match Score Transparency:</strong> Shows percentage score and missing skills before applying</li><li><strong>Gap Nudge:</strong> Identifies missing skills and nudges LinkedIn Learning</li></ul>
+<h3>Success Metrics</h3><table><tr><th>Metric</th><th>Baseline</th><th>Target</th></tr>
+<tr><td>Application-to-Callback Rate</td><td>~5%</td><td>18%</td></tr>
+<tr><td>Job Search Duration</td><td>4 Months</td><td>6 Weeks</td></tr>
+<tr><td>Indian Student DAU</td><td>Baseline</td><td>+35%</td></tr></table>
+<p style="margin-top:20px;font-size:0.75rem;color:var(--text-muted)"><em>Demo Project Disclaimer: Created for portfolio demonstration purposes. Independent concept, not affiliated with LinkedIn Corporation.</em></p>` }
+};
+
+function openPRD(key) {
+  const p = prds[key];
+  if(!p) return;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalBody').innerHTML = p.html;
+  document.getElementById('prdModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePRD() {
+  document.getElementById('prdModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closePRD(); });
+
+// Chat logic
+const chatToggle = document.getElementById('chatToggle');
+const chatWin = document.getElementById('chatWindow');
+const chatClose = document.getElementById('chatClose');
+const chatMsgs = document.getElementById('chatMsgs');
+const chatInp = document.getElementById('chatInp');
+const chatSend = document.getElementById('chatSend');
+
+chatToggle.onclick = () => {
+  chatWin.style.display = chatWin.style.display === 'flex' ? 'none' : 'flex';
+};
+chatClose.onclick = () => { chatWin.style.display = 'none'; };
+
+function addMsg(text, isBot) {
+  const d = document.createElement('div');
+  d.className = isBot ? 'msg-bot' : 'msg-user';
+  d.innerHTML = text;
+  chatMsgs.appendChild(d);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+function getBotReply(msg) {
+  const lower = msg.toLowerCase();
+  // Hiring / internship intent
+  if (lower.includes('hire') || lower.includes('intern') || lower.includes('job') || lower.includes('recruit') || lower.includes('opportunity') || lower.includes('role') || lower.includes('position')) {
+    return `Great to hear! Vivek is actively looking for <strong>AI PM & Data Analytics internship</strong> roles (6-month or 1-year).<br><br>📧 <strong>vivekbakade14@gmail.com</strong><br>🔗 <a href="https://www.linkedin.com/in/vivek-bakade-a2726224b" target="_blank" style="color:var(--sage)">LinkedIn</a> | <a href="https://github.com/Vivekbakade" target="_blank" style="color:var(--sage)">GitHub</a><br><br>He typically responds within 24 hours. Looking forward to connecting! 🚀`;
+  }
+  // Contact info
+  if (lower.includes('contact') || lower.includes('email') || lower.includes('reach') || lower.includes('gmail') || lower.includes('connect') || lower.includes('touch') || lower.includes('info')) {
+    return `Here's how to reach Vivek:<br><br>📧 <strong>vivekbakade14@gmail.com</strong><br>🔗 <a href="https://www.linkedin.com/in/vivek-bakade-a2726224b" target="_blank" style="color:var(--sage)">LinkedIn Profile</a><br>💻 <a href="https://github.com/Vivekbakade" target="_blank" style="color:var(--sage)">GitHub</a><br><br>Drop him an email — he responds fast! ✉️`;
+  }
+  // Greeting / hi
+  if (lower.includes('hi') || lower.includes('hello') || lower.includes('hey') || lower.includes('hola') || lower.includes('namaste')) {
+    return `Hey there! 👋 Welcome to Vivek's portfolio.<br><br>How can I help you today? You can:<br>• 💼 Explore his <strong>projects & PRDs</strong><br>• 📬 Get his <strong>contact details</strong><br>• 🤝 Discuss a <strong>collaboration or internship</strong>`;
+  }
+  // How can you help
+  if (lower.includes('help') || lower.includes('can you') || lower.includes('what can') || lower.includes('what do')) {
+    return `I'm Vivek's portfolio assistant! Here's what I can help with:<br><br>• 📄 <strong>PRDs & Case Studies</strong> — click any card to read<br>• 💼 <strong>Hiring / Collaboration</strong> — I'll share contact info<br>• 📬 <strong>Get in Touch</strong> — vivekbakade14@gmail.com<br><br>What would you like to know?`;
+  }
+  // Projects / skills
+  if (lower.includes('project') || lower.includes('work') || lower.includes('skill') || lower.includes('portfolio') || lower.includes('prd') || lower.includes('rag') || lower.includes('ai')) {
+    return `Vivek has built some cool things! 🚀<br><br>• 🎧 <strong>AuraDesk</strong> — Gemini 2.0 agentic support for SMEs<br>• 📄 <strong>DocChat AI</strong> — RAG pipeline with 100% citation accuracy<br>• 🏨 <strong>Hotel EDA</strong> — 119K+ records analyzed<br>• 📈 <strong>SQL RFM</strong> — Revenue & cohort analytics<br><br>Scroll up to explore, or check his <a href="https://github.com/Vivekbakade" target="_blank" style="color:var(--sage)">GitHub ↗</a>`;
+  }
+  // Fallback
+  return `Thanks for reaching out! For anything beyond quick queries, please email Vivek directly:<br><br>📧 <strong>vivekbakade14@gmail.com</strong><br><br>He'll get back to you within 24 hours. 😊`;
+}
+
+function handleChat() {
+  const t = chatInp.value.trim();
+  if(!t) return;
+  addMsg(t, false);
+  chatInp.value = '';
+  // Hide quick replies after first message
+  document.getElementById('quickReplies').style.display = 'none';
+  setTimeout(() => addMsg(getBotReply(t), true), 380);
+}
+
+function sendQuick(text) {
+  chatInp.value = text;
+  handleChat();
+}
+
+chatSend.onclick = handleChat;
+chatInp.addEventListener('keypress', e => { if(e.key==='Enter') handleChat(); });
+
+// Initial bot message
+addMsg('👋 Hi! I\'m Vivek\'s portfolio assistant. How can I help you today?', true);
+</script>
+</body>
+</html>
